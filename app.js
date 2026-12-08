@@ -1,4 +1,4 @@
-const WIKIAPI = 'https://wikipedia-api1.p.rapidapi.com/get_page?page_name=Germany   &lang=en'
+const WIKIAPI = 'https://wikipedia-api1.p.rapidapi.com/get_page?page_name=Federal_Republic_of_Germany&lang=en'
 
 const options = {
     headers: {
