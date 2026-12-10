@@ -1,7 +1,20 @@
 document
     .getElementById("comboboxPais")
-    .addEventListener('change', function (event){
-       obtenerArticulosPorPais('Uruguay', 10).then(data => {
-            document.getElementById('content').innerHTML = data[1].id;
+    .addEventListener('change', function (event) {
+        let pais = event.target.value;
+        obtenerArticulosPorPais(pais, 10).then(data => {
+            let infoCountry = data.find(pages => pages.titulo === pais)
+            document.getElementById('countryName').innerHTML = infoCountry.titulo;
+            document.getElementById('content').innerHTML = "";
+            data.map((article) => infoArticle(article.id)
+            )
+        })
     })
+
+
+function infoArticle(id) {
+        obtenerArticuloPorId(id).then(information => {
+        document.getElementById('content').innerHTML += `<p>${information.extract}</p>`;
+        console.log(information)
     })
+}
