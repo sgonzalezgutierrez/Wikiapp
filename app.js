@@ -14,7 +14,7 @@ document
 
 function infoArticle(id) {
         obtenerArticuloPorId(id).then(information => {
-        document.getElementById('content').innerHTML += `<p>${information.extract}</p>`;
+        document.getElementById('content').innerHTML += `<p class='information'>${information.extract}</p>`;
         console.log(information)
     })
 }
