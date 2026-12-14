@@ -14,7 +14,7 @@ document
 
 function infoArticle(id) {
         obtenerArticuloPorId(id).then(information => {
-        document.getElementById('content').innerHTML += `<p class='information'>${information.extract}</p>`;
+        document.getElementById('content').innerHTML += `<a href="https://es.wikipedia.org/?curid=${information.pageid}"><p class='information'>${information.extract}</p>`;
         console.log(information)
     })
 }
